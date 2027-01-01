@@ -557,6 +557,7 @@ export const projects = [
     ],
   },
   {
+    hidden: true,
     title: "NeuroOrb — Interactive 3D Visualization",
     thumb: "/projects/thumbs/neuroorb.webp",
     headline: "What does an AI look like while it thinks?",
