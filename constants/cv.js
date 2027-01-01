@@ -478,9 +478,61 @@ export const education = [
 
 
 
+// Products live under their own brand; the front page names it in one line.
+export const lab = {
+  name: "Nth Labs",
+  link: "https://nthlabs.org",
+  text: "I build my own products as",
+};
+
 export const projects = [
   {
+    title: "explain",
+    thumb: "/projects/thumbs/explain.webp",
+    headline: "Ask a question, watch a short cartoon that answers it.",
+    problemStatement: "AI answers are walls of text. Some things are easier to see than to read.",
+    keyFeatures: [
+      "The model writes the answer and the scenes; code draws and animates them",
+      "AI voice reads the answer",
+      "Free answers every day, then a paid pack through Stripe",
+    ],
+    technologies: ["Python", "JavaScript", "SVG", "Claude", "OpenAI voice", "Stripe", "nginx"],
+    date: "2026",
+    link: "https://explain.nthlabs.org",
+  },
+  {
+    title: "Restyle Me",
+    thumb: "/projects/thumbs/restyle.webp",
+    headline: "Upload a selfie, see the style that suits you.",
+    problemStatement: "Style advice is usually general. It is hard to picture it on yourself.",
+    keyFeatures: [
+      "Colors, a haircut and outfits chosen from your photos",
+      "Generated photos of you in the new look",
+      "Uploaded photos are deleted within 24 hours",
+    ],
+    technologies: ["React", "TypeScript", "Python / Flask", "Claude", "Image generation", "Stripe"],
+    date: "2026",
+    link: "https://restyle.nthlabs.org",
+  },
+  {
+    title: "The Loop — a western town that plans for itself",
+    thumb: "/projects/thumbs/western.webp",
+    headline: "Nobody follows a script, and no language model decides.",
+    problemStatement:
+      "Game characters usually follow scripts, or a language model improvises for them and nobody can say why.",
+    keyFeatures: [
+      "Everyone has goals and plans their own steps from readable rules",
+      "People act on what they saw or were told, so they can be wrong",
+      "Ask anyone what they want: the answer comes from the same facts and rules",
+      "English and Spanish, with AI-generated voices",
+    ],
+    technologies: ["JavaScript", "Three.js", "WebXR", "Rule-based planner", "Cloudflare Pages"],
+    date: "2026",
+    link: "https://western-loop.pages.dev/western/",
+  },
+  {
     title: "ClipSpark — AI Viral Clip Generator",
+    thumb: "/projects/thumbs/clipspark.webp",
     headline: "Raw footage in, a postable clip out.",
     problemStatement:
       "Cutting a postable clip out of raw footage takes editing time, every time.",
@@ -499,14 +551,14 @@ export const projects = [
       "projects/clipspark/caption-results.png",
     ],
     date: "2026",
-    link: "https://ai-content-editor.nthlabs.org",
     results: [
-      "Full pipeline (upload → analyze → render → download) live in production",
+      "Full pipeline (upload → analyze → render → download) built and run in production; the demo is offline now",
       "Raw footage to a ready-to-post clip in seconds, no manual editing",
     ],
   },
   {
     title: "NeuroOrb — Interactive 3D Visualization",
+    thumb: "/projects/thumbs/neuroorb.webp",
     headline: "What does an AI look like while it thinks?",
     problemStatement:
       "AI interfaces lack engaging visual feedback during processing states. Users need dynamic animations that communicate AI activity in an intuitive, visually appealing way.",
@@ -568,6 +620,7 @@ export const projects = [
   },
   {
     title: "ResumeQuick AI",
+    thumb: "/projects/thumbs/resumequick.webp",
     headline: "Plain text in, a formatted resume out.",
     problemStatement:
       "Job seekers need a simple way to quickly convert plain text information into a formatted resume without complicated tools.",
@@ -626,3 +679,24 @@ export const projects = [
     ],
   },
 ];
+
+// What the front page and /projects/ show, in order: things you can open and
+// try come first, then the newest. The first SHOWN are visible, the rest are
+// behind "Show all".
+export const SHOWN = 4;
+const canTry = (p) => Boolean(p.link) && !p.link.includes("github.com");
+// ongoing work counts as the newest year; on a tie the order of `projects` stands
+const latest = (p) => (p.date.includes("present") ? 2026 : Number(p.date));
+export const showcase = [
+  ...projects.filter((p) => !p.hidden),
+  {
+    title: research.title,
+    thumb: "/projects/thumbs/aion.webp",
+    headline: research.summary,
+    keyFeatures: [],
+    technologies: [],
+    date: research.period,
+    link: "/research/",
+    linkLabel: "Research and demo →",
+  },
+].sort((a, b) => canTry(b) - canTry(a) || latest(b) - latest(a));

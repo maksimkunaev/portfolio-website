@@ -2,6 +2,13 @@
    Pages are built from four blocks — hero, section (label left, body right),
    row (a one-line list item) and item (an open block with a title and a date). */
 
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 body {
   background: var(--primary-bg-color);
   color: var(--primary-color);
@@ -73,6 +80,117 @@ ul, ol {
 
 .more:hover {
   text-decoration: underline;
+}
+
+.row.with-thumb {
+  grid-template-columns: 160px 1fr auto;
+  align-items: center;
+}
+
+.row.with-thumb img,
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.row.with-thumb .text {
+  display: grid;
+  gap: 2px;
+}
+
+.shot {
+  display: block;
+}
+
+.item.project {
+  grid-template-columns: 240px 1fr;
+  gap: 16px 24px;
+  align-items: start;
+}
+
+/* the short version stays visible, the long one opens on click */
+.fold summary {
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--secondary-color);
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1em;
+  color: var(--accent-color);
+}
+
+.fold[open] summary::before {
+  content: "–";
+}
+
+.fold summary:hover {
+  color: var(--primary-color);
+}
+
+.fold > :not(summary) {
+  margin-top: 10px;
+}
+
+.fold ul {
+  list-style: disc;
+}
+
+a.shot:hover img {
+  opacity: .9;
+}
+
+@media (max-width: 640px) {
+  .row.with-thumb {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .row.with-thumb .when {
+    display: none;
+  }
+
+  .item.project {
+    grid-template-columns: 1fr;
+  }
+}
+
+button.show-all {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+button.show-all:hover {
+  text-decoration: underline;
+}
+
+.site-foot {
+  border-top: 1px solid var(--quaternery-color);
+  padding-top: 24px;
+  font-size: 14px;
+  color: var(--secondary-color);
+}
+
+.site-foot a:hover,
+.inline {
+  color: var(--accent-color);
 }
 
 /* nav */

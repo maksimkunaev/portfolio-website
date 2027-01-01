@@ -4,6 +4,7 @@
     <main>
       <NuxtPage />
     </main>
+    <footer class="site-foot"><NuxtLink to="/privacy/">Privacy</NuxtLink></footer>
   </div>
 </template>
 

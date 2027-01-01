@@ -3,7 +3,11 @@
     <header class="hero">
       <h1>Experience</h1>
       <div class="about">
-        <p v-for="(paragraph, index) in about" :key="index">{{ paragraph }}</p>
+        <p>{{ about[0] }}</p>
+        <details class="fold">
+          <summary>How I work</summary>
+          <p v-for="(paragraph, index) in about.slice(1)" :key="index">{{ paragraph }}</p>
+        </details>
       </div>
     </header>
 
@@ -15,15 +19,20 @@
     </section>
 
     <section class="section">
-      <div class="label">Freelance projects in detail</div>
+      <div class="label">Freelance projects</div>
       <div class="body">
         <div v-for="item in clientWork.items" :key="item.title" class="item">
           <div class="top">
             <h3>{{ item.title }}</h3>
             <span class="when">{{ item.period }}</span>
           </div>
-          <p class="muted">{{ item.what }}</p>
-          <p>{{ item.built }}</p>
+          <p>{{ item.headline }}</p>
+          <details class="fold">
+            <summary>Details</summary>
+            <p>{{ item.what }}</p>
+            <p>{{ item.built }}</p>
+            <p class="small">{{ item.stack.join(" · ") }}</p>
+          </details>
         </div>
         <blockquote v-for="quote in clientWork.quotes" :key="quote">
           “{{ quote }}”

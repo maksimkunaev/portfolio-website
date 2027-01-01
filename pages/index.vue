@@ -3,6 +3,7 @@
     <header class="hero">
       <h1>{{ headline }} <em>{{ headlineAccent }}</em></h1>
       <p class="muted">{{ aboutFirst }}</p>
+      <p class="muted">{{ lab.text }} <a :href="lab.link" target="_blank" class="inline">{{ lab.name }} ↗</a></p>
       <p class="small">{{ bio.location }} · <a :href="bio.contacts[0].link">{{ bio.contacts[0].label }}</a></p>
     </header>
 
@@ -22,15 +23,16 @@
       <div class="label">Projects</div>
       <div class="body">
         <div class="rows">
-          <NuxtLink to="/research/" class="row">
-            <span class="title">{{ research.title }}</span>
-            <span class="when">{{ research.period }}</span>
-          </NuxtLink>
-          <NuxtLink v-for="project in projects" :key="project.title" to="/projects/" class="row">
-            <span class="title">{{ project.title }}</span>
+          <NuxtLink v-for="project in shown" :key="project.title" :to="project.link === '/research/' ? '/research/' : '/projects/'" class="row with-thumb">
+            <img :src="project.thumb" alt="" width="160" height="100" loading="lazy" />
+            <span class="text">
+              <span class="title">{{ project.title }}</span>
+              <span class="small">{{ project.headline }}</span>
+            </span>
             <span class="when">{{ project.date }}</span>
           </NuxtLink>
         </div>
+        <button v-if="!all" type="button" class="show-all" @click="all = true">Show all {{ showcase.length }} projects</button>
       </div>
     </section>
 
@@ -59,9 +61,10 @@
 </template>
 
 <script setup>
-import { bio, linkedin, companies, research, projects as allProjects, writing } from "~/constants/cv";
+import { bio, lab, linkedin, companies, showcase, SHOWN, writing } from "~/constants/cv";
 
-const projects = allProjects.filter((project) => !project.hidden);
+const all = ref(false);
+const shown = computed(() => (all.value ? showcase : showcase.slice(0, SHOWN)));
 
 // The headline is bio.occupation; its last words carry the accent.
 const headlineAccent = "end-to-end";

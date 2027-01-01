@@ -1,8 +1,8 @@
 import { bio, shortDescription } from "./cv";
 
 const title = `${bio.name}, ${bio.occupation}`;
-const image = "https://maksimkunaev.github.io/cv-landing/media/photo.png";
-const url = "https://maksimkunaev.github.io/cv-landing/";
+const image = "https://maksimkunaev.com/media/share.jpg";
+const url = "https://maksimkunaev.com/";
 
 const description = shortDescription;
 
@@ -28,9 +28,7 @@ const meta = {
   ],
   link: [
     { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-    { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-    { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" },
+    { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/instrument-sans-latin.woff2", crossorigin: "" },
   ],
 };
 
