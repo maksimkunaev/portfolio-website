@@ -531,6 +531,21 @@ export const projects = [
     link: "https://western-loop.pages.dev/western/",
   },
   {
+    title: "Neon City — a 3D city from one number",
+    thumb: "/projects/thumbs/neon-city.webp",
+    extra: true,
+    headline: "Walk around, meet people, deliver packages.",
+    problemStatement: "A browser game and a test stand for characters that act by rules.",
+    keyFeatures: [
+      "The whole city is generated from a seed: the same number gives the same city",
+      "Meeting people and taking tasks run on a small rule engine",
+      "Six visual styles, works on a phone",
+    ],
+    technologies: ["JavaScript", "Three.js", "Procedural generation", "Cloudflare Pages"],
+    date: "2026",
+    link: "https://neon-city-cdq.pages.dev/?style=synth",
+  },
+  {
     title: "ClipSpark — AI Viral Clip Generator",
     thumb: "/projects/thumbs/clipspark.webp",
     headline: "Raw footage in, a postable clip out.",
@@ -683,7 +698,7 @@ export const projects = [
 
 // What the front page and /projects/ show, in order: things you can open and
 // try come first, then the newest. The first SHOWN are visible, the rest are
-// behind "Show all".
+// behind "Show all". `extra` puts a project after the main ones.
 export const SHOWN = 4;
 const canTry = (p) => Boolean(p.link) && !p.link.includes("github.com");
 // ongoing work counts as the newest year; on a tie the order of `projects` stands
@@ -700,4 +715,4 @@ export const showcase = [
     link: "/research/",
     linkLabel: "Research and demo →",
   },
-].sort((a, b) => canTry(b) - canTry(a) || latest(b) - latest(a));
+].sort((a, b) => canTry(b) - canTry(a) || Boolean(a.extra) - Boolean(b.extra) || latest(b) - latest(a));
